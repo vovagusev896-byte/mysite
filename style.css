@@ -1,0 +1,74 @@
+/* style.css */
+body {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    margin: 0;
+    background: #f0f0f0;
+}
+
+.heart {
+    position: relative;
+    width: 100px;
+    height: 100px;
+    background-color: #ff4757;
+    transform: rotate(-45deg);
+    /* Применяем анимацию: */
+    animation: pulse 1.5s ease-in-out infinite;
+}
+
+/* Левая половинка сердца */
+.heart::before {
+    content: '';
+    position: absolute;
+    top: -50px; /* Смещаем вверх относительно основного квадрата */
+    left: 0;
+    width: 100px;
+    height: 100px;
+    background-color: #ff4757;
+    border-radius: 50%; /* Делаем круг */
+}
+
+/* Правая половинка сердца */
+.heart::after {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 50px; /* Смещаем вправо относительно основного квадрата */
+    width: 100px;
+    height: 100px;
+    background-color: #ff4757;
+    border-radius: 50%; /* Делаем круг */
+}
+/* Ключевые кадры нашей анимации */
+@keyframes pulse {
+    0% {
+        transform: rotate(-45deg) scale(1); /* Исходный размер */
+        opacity: 1; /* Полная непрозрачность */
+    }
+    50% {
+        transform: rotate(-45deg) scale(1.3); /* Увеличиваем размер на 30% */
+        opacity: 0.8; /* Легкая прозрачность */
+    }
+    100% {
+        transform: rotate(-45deg) scale(1); /* Возвращаем исходный размер */
+        opacity: 1; /* Возвращаем непрозрачность */
+    }
+}
+/* p {
+  animation-duration: 3s;
+  animation-name: slidein;
+  animation-iteration-count: infinite;
+}
+@keyframes slidein {
+  from {
+    margin-left: 100%;
+    width: 300%;
+  }
+
+  to {
+    margin-left: 0%;
+    width: 100%;
+  }
+} */
